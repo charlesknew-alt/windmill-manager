@@ -224,7 +224,7 @@
         icon: '📋',
         desc: 'Weekly data, cash & expenses',
         cls: 'paperwork',
-        url: 'https://www.eightbellsbolney.com/manager/windmill/paperwork'
+        url: 'https://app.varlo.co.uk/paperwork?site=6bbf9e34-de05-41c0-ba27-0a9e058412cf'  // Varlo (old Apps Script paperwork retired 3 Dec 2026)
       },
       {
         id: 'menus',
@@ -392,7 +392,12 @@
       var dept = deptById(id);
       if (!dept) return;
       // Menus / Card Takings / Rooms / Paperwork: leave the hub (same tab) — hand off PIN when held in memory.
-      if (dept.id === 'menus' || dept.id === 'card-takings' || dept.id === 'rooms' || dept.id === 'paperwork') {
+      if (dept.id === 'paperwork') {
+        // Varlo has its own login: plain navigation, no PIN handoff.
+        location.assign(dept.url);
+        return;
+      }
+      if (dept.id === 'menus' || dept.id === 'card-takings' || dept.id === 'rooms') {
         leaveViaHandoffOrAssign(dept.url, false);
         return;
       }
